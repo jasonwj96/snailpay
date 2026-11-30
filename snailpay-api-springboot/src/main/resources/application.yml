@@ -31,3 +31,12 @@ snailpay:
     kms-key-arn: ${KYC_KMS_KEY_ARN}
     tin-index-secret: ${KYC_TIN_INDEX_SECRET}
     disclosure-version: "2026-11-02"
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html

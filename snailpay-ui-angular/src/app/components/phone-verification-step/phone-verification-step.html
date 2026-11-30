@@ -27,7 +27,7 @@
   <p class="text-xs text-text-muted text-center">
     Didn't receive the code?
     @if (canResend()) {
-    <button type="button" class="text-primary hover:underline cursor-pointer" (click)="resend()">
+    <button type="button" class="btn-link" (click)="resend()">
       Resend
     </button>
     } @else if (sending()) {
@@ -39,7 +39,7 @@
 
   <div class="flex justify-end">
     <button
-      class="px-8 py-3 bg-primary text-white border-none rounded-sm text-sm font-medium cursor-pointer transition-colors hover:bg-primary-dark disabled:opacity-50 disabled:cursor-not-allowed"
+      class="btn btn-primary btn-lg"
       type="submit" [disabled]="!isCodeComplete() || submitting()">
       {{ submitting() ? 'Verifying…' : 'Submit' }}
     </button>

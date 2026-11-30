@@ -9,7 +9,7 @@
     </div>
     <div class="flex justify-end">
       <button
-        class="px-8 py-3 bg-primary text-white border-none rounded-sm text-sm font-medium cursor-pointer transition-colors hover:bg-primary-dark"
+        class="btn btn-primary btn-lg"
         type="button"
         (click)="finish()"
       >
@@ -64,7 +64,7 @@
                 >
                 <select
                   id="kyc-residency"
-                  class="w-full min-w-0 px-3 py-2 bg-bg border border-border rounded-sm text-text text-sm outline-none transition-colors focus:border-primary"
+                  class="field w-full min-w-0"
                   [formField]="kycForm.residencyStatus"
                 >
                   <option value="">Select…</option>
@@ -83,7 +83,7 @@
                 >
                 <input
                   id="kyc-citizenship"
-                  class="w-full min-w-0 px-3 py-2 bg-bg border border-border rounded-sm text-text text-sm uppercase outline-none transition-colors focus:border-primary placeholder:text-text-muted placeholder:normal-case"
+                  class="field w-full min-w-0 uppercase placeholder:normal-case"
                   type="text"
                   placeholder="US"
                   [formField]="kycForm.citizenshipCountry"
@@ -100,7 +100,7 @@
                   >
                   <select
                     id="kyc-tin-type"
-                    class="w-full min-w-0 px-3 py-2 bg-bg border border-border rounded-sm text-text text-sm outline-none transition-colors focus:border-primary"
+                    class="field w-full min-w-0"
                     [formField]="kycForm.tinType"
                   >
                     <option value="ITIN">I have an ITIN</option>
@@ -117,7 +117,7 @@
                   </label>
                   <input
                     id="kyc-tin"
-                    class="w-full min-w-0 px-3 py-2 bg-bg border border-border rounded-sm text-text text-sm outline-none transition-colors focus:border-primary placeholder:text-text-muted"
+                    class="field w-full min-w-0"
                     type="password"
                     inputmode="numeric"
                     autocomplete="off"
@@ -152,7 +152,7 @@
                 >
                 <input
                   id="kyc-line1"
-                  class="w-full min-w-0 px-3 py-2 bg-bg border border-border rounded-sm text-text text-sm outline-none transition-colors focus:border-primary placeholder:text-text-muted"
+                  class="field w-full min-w-0"
                   type="text"
                   autocomplete="address-line1"
                   placeholder="123 Main St"
@@ -167,7 +167,7 @@
                 <label for="kyc-line2" class="text-[13px] font-medium text-text">Apt, suite</label>
                 <input
                   id="kyc-line2"
-                  class="w-full min-w-0 px-3 py-2 bg-bg border border-border rounded-sm text-text text-sm outline-none transition-colors focus:border-primary placeholder:text-text-muted"
+                  class="field w-full min-w-0"
                   type="text"
                   autocomplete="address-line2"
                   placeholder="Optional"
@@ -179,7 +179,7 @@
                 <label for="kyc-city" class="text-[13px] font-medium text-text">City</label>
                 <input
                   id="kyc-city"
-                  class="w-full min-w-0 px-3 py-2 bg-bg border border-border rounded-sm text-text text-sm outline-none transition-colors focus:border-primary placeholder:text-text-muted"
+                  class="field w-full min-w-0"
                   type="text"
                   autocomplete="address-level2"
                   [formField]="kycForm.city"
@@ -196,7 +196,7 @@
                 @if (isUsAddress()) {
                   <select
                     id="kyc-state"
-                    class="w-full min-w-0 px-3 py-2 bg-bg border border-border rounded-sm text-text text-sm outline-none transition-colors focus:border-primary"
+                    class="field w-full min-w-0"
                     autocomplete="address-level1"
                     [formField]="kycForm.stateProvince"
                   >
@@ -208,7 +208,7 @@
                 } @else {
                   <input
                     id="kyc-state"
-                    class="w-full min-w-0 px-3 py-2 bg-bg border border-border rounded-sm text-text text-sm outline-none transition-colors focus:border-primary"
+                    class="field w-full min-w-0"
                     type="text"
                     autocomplete="address-level1"
                     [formField]="kycForm.stateProvince"
@@ -225,7 +225,7 @@
                 }}</label>
                 <input
                   id="kyc-postal"
-                  class="w-full min-w-0 px-3 py-2 bg-bg border border-border rounded-sm text-text text-sm outline-none transition-colors focus:border-primary placeholder:text-text-muted"
+                  class="field w-full min-w-0"
                   type="text"
                   autocomplete="postal-code"
                   [formField]="kycForm.postalCode"
@@ -239,7 +239,7 @@
                 <label for="kyc-country" class="text-[13px] font-medium text-text">Country</label>
                 <input
                   id="kyc-country"
-                  class="w-full min-w-0 px-3 py-2 bg-bg border border-border rounded-sm text-text text-sm uppercase outline-none transition-colors focus:border-primary"
+                  class="field w-full min-w-0 uppercase"
                   type="text"
                   autocomplete="country"
                   [formField]="kycForm.countryCode"
@@ -266,7 +266,7 @@
                 <label for="kyc-id-type" class="text-[13px] font-medium text-text">ID type</label>
                 <select
                   id="kyc-id-type"
-                  class="w-full min-w-0 px-3 py-2 bg-bg border border-border rounded-sm text-text text-sm outline-none transition-colors focus:border-primary"
+                  class="field w-full min-w-0"
                   [formField]="kycForm.idDocumentType"
                 >
                   <option value="">Select…</option>
@@ -286,7 +286,7 @@
                 >
                 <input
                   id="kyc-id-number"
-                  class="w-full min-w-0 px-3 py-2 bg-bg border border-border rounded-sm text-text text-sm outline-none transition-colors focus:border-primary"
+                  class="field w-full min-w-0"
                   type="text"
                   autocomplete="off"
                   [formField]="kycForm.idNumber"
@@ -302,7 +302,7 @@
                 >
                 <input
                   id="kyc-id-expiry"
-                  class="w-full min-w-0 px-3 py-2 bg-bg border border-border rounded-sm text-text text-sm outline-none transition-colors focus:border-primary"
+                  class="field w-full min-w-0"
                   type="date"
                   [formField]="kycForm.idExpirationDate"
                 />
@@ -317,7 +317,7 @@
                 >
                 <input
                   id="kyc-id-country"
-                  class="w-full min-w-0 px-3 py-2 bg-bg border border-border rounded-sm text-text text-sm uppercase outline-none transition-colors focus:border-primary"
+                  class="field w-full min-w-0 uppercase"
                   type="text"
                   [formField]="kycForm.idIssuingCountry"
                 />
@@ -333,7 +333,7 @@
                   >
                   <select
                     id="kyc-id-state"
-                    class="w-full min-w-0 px-3 py-2 bg-bg border border-border rounded-sm text-text text-sm outline-none transition-colors focus:border-primary"
+                    class="field w-full min-w-0"
                     [formField]="kycForm.idIssuingState"
                   >
                     <option value="">Select…</option>
@@ -428,7 +428,7 @@
           }
 
           <button
-            class="w-full py-3 bg-primary text-white border-none rounded-sm text-sm font-medium cursor-pointer transition-colors hover:bg-primary-dark disabled:opacity-50 disabled:cursor-not-allowed"
+            class="btn btn-primary btn-lg w-full"
             type="submit"
             [disabled]="submitting()"
           >
