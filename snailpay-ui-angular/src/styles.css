@@ -1,7 +1,5 @@
 @import 'tailwindcss';
 
-/* Snailpay theme, Atlassian/Jira-inspired.
-   Same token names as before, so existing components pick up the new look. */
 @theme {
   /* Brand */
   --color-primary: #0c66e4;
@@ -13,7 +11,7 @@
 
   /* Surfaces and text */
   --color-bg: #ffffff;
-  --color-bg-subtle: #f7f8f9; /* new: use bg-bg-subtle for gray panels and table headers */
+  --color-bg-subtle: #f7f8f9;
   --color-surface: #ffffff;
   --color-border: #dcdfe4;
   --color-text: #172b4d;
@@ -34,7 +32,8 @@
 @layer base {
   body {
     font-family: var(--font-primary);
-    font-size: 0.875rem; /* 14px compact base, as in Jira */
+    font-size: 0.875rem;
+    /* 14px compact base, as in Jira */
     line-height: 1.43;
     color: var(--color-text);
     background-color: var(--color-bg);
@@ -60,35 +59,31 @@
   }
 }
 
-/* ---------------------------------------------------------------------------
-   Jira-style components. Use these classes instead of long utility strings:
-     <button class="btn btn-primary">  <button class="btn btn-neutral">
-     <button class="btn btn-subtle">   <button class="btn btn-danger">
-     <button class="btn-link">         add btn-lg for the 40px size
-     <input class="field">             <select class="field">
-     <div class="card">                <span class="lozenge lozenge-success">
-   Utilities written next to them still win (e.g. `btn btn-primary w-full`,
-   `field pl-7`), because Tailwind utilities sit above the components layer.
---------------------------------------------------------------------------- */
 @layer components {
   .btn {
     @apply inline-flex h-8 items-center justify-center gap-1.5 rounded-sm border border-transparent px-3 text-sm font-medium whitespace-nowrap cursor-pointer transition-colors disabled:cursor-not-allowed;
   }
+
   .btn-lg {
     @apply h-10 px-4;
   }
+
   .btn-primary {
     @apply bg-primary text-white hover:bg-primary-dark active:bg-[#09326c] disabled:bg-[#091e420f] disabled:text-[#8590a2];
   }
+
   .btn-neutral {
     @apply bg-[#091e420f] text-text hover:bg-[#091e4224] active:bg-[#091e4224] disabled:bg-[#091e420f] disabled:text-[#8590a2];
   }
+
   .btn-subtle {
     @apply bg-transparent text-text hover:bg-[#091e420f] active:bg-[#091e4224] disabled:text-[#8590a2];
   }
+
   .btn-danger {
     @apply bg-danger text-white hover:bg-[#ae2e24] active:bg-[#872821] disabled:bg-[#091e420f] disabled:text-[#8590a2];
   }
+
   .btn-link {
     @apply inline-flex items-center bg-transparent p-0 text-primary cursor-pointer hover:underline disabled:cursor-not-allowed disabled:opacity-50;
   }
@@ -97,6 +92,7 @@
   .field {
     @apply h-10 w-full min-w-0 rounded-sm border-2 border-border bg-bg-subtle px-3 text-sm text-text outline-none transition-colors placeholder:text-text-muted hover:bg-[#f1f2f4] focus:border-primary focus:bg-bg disabled:cursor-not-allowed disabled:bg-[#091e420f] disabled:text-[#8590a2];
   }
+
   .field[aria-invalid='true'] {
     @apply border-danger;
   }
@@ -113,18 +109,23 @@
   .lozenge {
     @apply inline-flex items-center rounded-sm px-1 text-[11px] leading-4 font-bold tracking-wide uppercase;
   }
+
   .lozenge-neutral {
     @apply bg-[#091e4224] text-text;
   }
+
   .lozenge-info {
-    @apply bg-[#cfe1fd] text-[#0055cc];
+    @apply bg-[#cfe1fd] text-primary-dark;
   }
+
   .lozenge-success {
     @apply bg-[#baf3db] text-[#216e4e];
   }
+
   .lozenge-warning {
     @apply bg-[#f8e6a0] text-[#7f5f01];
   }
+
   .lozenge-danger {
     @apply bg-[#ffd5d2] text-[#ae2e24];
   }
