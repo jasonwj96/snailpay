@@ -3,11 +3,14 @@ export type VerificationState = 'NOT_STARTED' | 'SENDING' | 'SENT' | 'VERIFIED' 
 export type CustomerStatus = 'PENDING' | 'ACTIVE' | 'SUSPENDED' | 'LOCKED' | 'CLOSED';
 export type KycStatus = 'NOT_STARTED' | 'PENDING' | 'VERIFIED' | 'FAILED' | 'REQUIRES_REVIEW';
 
+export const PASSWORD_MIN_LENGTH = 12;
+export const PASSWORD_MAX_LENGTH = 128;
+
 export interface CustomerRegistrationRequest {
   email: string;
   phone: string;
   firstName: string;
-  middleName : string | undefined;
+  middleName: string | undefined;
   lastName: string;
   suffix: string | undefined;
   dateOfBirth: string;
@@ -22,22 +25,14 @@ export interface CustomerRegistrationResponse {
   updatedAt: string;
 }
 
-export interface RegistrationFormModel {
-  email: string;
-  phone: string;
-  firstName: string;
-  middleName: string;
-  lastName: string;
-  suffix: string;
-  dateOfBirth: string;
+export class PersonalInfoFormModel {
+  email = '';
+  phone = '';
+  firstName = '';
+  middleName = '';
+  lastName = '';
+  suffix = '';
+  dateOfBirth = '';
+  password = '';
+  confirmPassword = '';
 }
-
-export const emptyRegistrationForm = (): RegistrationFormModel => ({
-  email: '',
-  phone: '',
-  firstName: '',
-  middleName: '',
-  lastName: '',
-  suffix: '',
-  dateOfBirth: '',
-});

@@ -1,83 +1,85 @@
-<div class="flex flex-col items-start gap-2">
-  <h1 class="text-[22px] font-semibold text-text">Create your account</h1>
-  <ng-content select="[wizard-subtitle]" />
-</div>
-<p wizard-subtitle class="text-sm text-text-muted mb-6">
-  Already have an account?
-  <a href="/login" class="text-primary hover:underline">Log in</a>
-</p>
-<form class="flex flex-col items-stretch gap-4" (submit)="onSubmit($event)">
+<form class="flex flex-col items-stretch gap-4" (submit)="onSubmit($event)" novalidate>
   <div class="flex flex-row gap-4">
     <div class="flex flex-col items-start gap-1 flex-1">
       <label class="text-[13px] font-medium text-text">First name</label>
-      <input
-        class="field w-full"
-        type="text" placeholder="John" [formField]="personalInfoForm.firstName" />
+      <input class="field" type="text" placeholder="John" [formField]="personalInfoForm.firstName" />
     </div>
 
     <div class="flex flex-col items-start gap-1 flex-1">
       <label class="text-[13px] font-medium text-text">Middle name</label>
-      <input
-        class="field w-full"
-        type="text" placeholder="Optional" [formField]="personalInfoForm.middleName" />
+      <input class="field" type="text" placeholder="Optional" [formField]="personalInfoForm.middleName" />
     </div>
   </div>
 
   <div class="flex flex-row gap-4">
     <div class="flex flex-col items-start gap-1 flex-1">
       <label class="text-[13px] font-medium text-text">Last name</label>
-      <input
-        class="field w-full"
-        type="text" placeholder="Doe" [formField]="personalInfoForm.lastName" />
+      <input class="field" type="text" placeholder="Doe" [formField]="personalInfoForm.lastName" />
     </div>
 
-    <div class="flex flex-col items-start gap-1 w-[120px]">
+    <div class="flex flex-col items-start gap-1 w-[100px]">
       <label class="text-[13px] font-medium text-text">Suffix</label>
-      <select
-        class="field w-full cursor-pointer"
-        [formField]="personalInfoForm.suffix">
-        <option value="">None</option>
-        @for (option of suffixOptions; track option) {
-        <option [value]="option">{{ option }}</option>
-        }
-      </select>
+      <input class="field" type="text" placeholder="Jr." [formField]="personalInfoForm.suffix" />
     </div>
   </div>
 
   <div class="flex flex-col items-start gap-1">
     <label class="text-[13px] font-medium text-text">Email</label>
-    <input
-      class="field w-full"
-      type="email" placeholder="jasonwj96@snailpay.com" [formField]="personalInfoForm.email" />
+    <input class="field" type="email" placeholder="jasonwj96@snailpay.com" [formField]="personalInfoForm.email" />
   </div>
 
   <div class="flex flex-col items-start gap-1">
     <label class="text-[13px] font-medium text-text">Phone</label>
-    <input
-      class="field w-full"
-      type="tel" placeholder="+50761234567" [formField]="personalInfoForm.phone" />
+    <input class="field" type="tel" placeholder="+50761234567" [formField]="personalInfoForm.phone" />
   </div>
 
   <div class="flex flex-col items-start gap-1">
     <label class="text-[13px] font-medium text-text">Date of birth</label>
-    <input
-      class="field w-full"
-      type="date" [formField]="personalInfoForm.dateOfBirth" />
+    <input class="field" type="date" [formField]="personalInfoForm.dateOfBirth" />
+  </div>
+
+  <div class="flex flex-row gap-4">
+    <div class="flex flex-col items-start gap-1 flex-1">
+      <label class="text-[13px] font-medium text-text">Password</label>
+      <input
+        class="field"
+        type="password"
+        autocomplete="new-password"
+        placeholder="At least 12 characters"
+        [attr.aria-invalid]="submitAttempted() && passwordErrors().password ? 'true' : null"
+        [formField]="personalInfoForm.password" />
+      @if (submitAttempted() && passwordErrors().password; as message) {
+        <p class="text-xs text-danger">{{ message }}</p>
+      } @else {
+        <p class="text-xs text-text-muted">Use a long passphrase. Spaces are allowed.</p>
+      }
+    </div>
+
+    <div class="flex flex-col items-start gap-1 flex-1">
+      <label class="text-[13px] font-medium text-text">Confirm password</label>
+      <input
+        class="field"
+        type="password"
+        autocomplete="new-password"
+        [attr.aria-invalid]="submitAttempted() && passwordErrors().confirmPassword ? 'true' : null"
+        [formField]="personalInfoForm.confirmPassword" />
+      @if (submitAttempted() && passwordErrors().confirmPassword; as message) {
+        <p class="text-xs text-danger">{{ message }}</p>
+      }
+    </div>
   </div>
 
   @if (submitError()) {
-  <p class="text-xs text-red-500">{{ submitError() }}</p>
+    <p class="text-xs text-danger">{{ submitError() }}</p>
   }
 
-  <button
-    class="btn btn-primary btn-lg w-full"
-    type="submit" [disabled]="submitting()">
+  <button class="btn btn-primary btn-lg w-full" type="submit" [disabled]="submitting()">
     {{ submitting() ? 'Creating account…' : 'Continue' }}
   </button>
 
   <p class="text-xs text-text-muted text-center">
     By continuing you agree to our
     <a href="/terms" class="text-primary hover:underline">Terms</a> and
-    <a href="/privacy" class="text-primary hover:underline"> Privacy Policy</a>
+    <a href="/privacy" class="text-primary hover:underline">Privacy Policy</a>
   </p>
 </form>

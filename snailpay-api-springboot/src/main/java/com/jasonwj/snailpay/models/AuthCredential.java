@@ -1,45 +1,54 @@
 package com.jasonwj.snailpay.models;
 
 import com.jasonwj.snailpay.enums.PasswordAlgo;
-import jakarta.persistence.*;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.relational.core.mapping.Column;
+import org.springframework.data.relational.core.mapping.Table;
 
 import java.time.Instant;
 import java.util.UUID;
 
-@Entity
-@Table(name = "auth_credentials")
-public class AuthCredential  {
+@Table("auth_credentials")
+@Getter
+@Setter
+@NoArgsConstructor
+public class AuthCredential {
 
     @Id
-    @Column(name = "id", updatable = false, nullable = false)
-    public UUID id;
+    private UUID id;
 
-    @Column(name = "customer_id", nullable = false, unique = true, updatable = false)
-    public UUID customerId;
+    @Column("customer_id")
+    private UUID customerId;
 
-    @Column(name = "password_hash", nullable = false)
-    public String passwordHash;
+    @Column("password_hash")
+    private String passwordHash;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "password_algo", nullable = false)
-    public PasswordAlgo passwordAlgo = PasswordAlgo.ARGON2ID;
+    @Column("password_algo")
+    private PasswordAlgo passwordAlgo = PasswordAlgo.ARGON2ID;
 
-    @Column(name = "password_updated_at", nullable = false)
-    public Instant passwordUpdatedAt = Instant.now();
+    @Column("password_updated_at")
+    private Instant passwordUpdatedAt = Instant.now();
 
-    @Column(name = "failed_login_attempts", nullable = false)
-    public int failedLoginAttempts = 0;
+    @Column("failed_login_attempts")
+    private int failedLoginAttempts = 0;
 
-    @Column(name = "locked_until")
-    public Instant lockedUntil;
+    @Column("locked_until")
+    private Instant lockedUntil;
 
-    @CreationTimestamp
-    @Column(name = "created_at", nullable = false, updatable = false)
-    public Instant createdAt;
+    @CreatedDate
+    @Column("created_at")
+    private Instant createdAt;
 
-    @UpdateTimestamp
-    @Column(name = "updated_at", nullable = false)
-    public Instant updatedAt;
+    @LastModifiedDate
+    @Column("updated_at")
+    private Instant updatedAt;
+
+    public boolean isLocked() {
+        return lockedUntil != null && lockedUntil.isAfter(Instant.now());
+    }
 }
