@@ -19,8 +19,8 @@ public class CustomerRegistrationRequest {
     private LocalDate dateOfBirth;
 
     @NotBlank
-    @Size(min = 12, max = 128)   // max stops a huge payload from burning Argon2 memory/CPU
-    String password;
+    @Size(min = 12, max = 128)
+    private String password;
 
     @Override
     public String toString() {

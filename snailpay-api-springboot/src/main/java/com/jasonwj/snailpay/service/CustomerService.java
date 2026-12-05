@@ -31,7 +31,7 @@ public class CustomerService {
         Customer newCustomer = customerMapper.toEntity(request);
         newCustomer.setExternalId(idGenerator.getPublicCustomerId());
 
-        return passwordHasher.hash(request.password())
+        return passwordHasher.hash(request.getPassword())
                 .flatMap(hash -> customerRepository.save(newCustomer)
                         .flatMap(saved -> {
                             AuthCredential credential = new AuthCredential();

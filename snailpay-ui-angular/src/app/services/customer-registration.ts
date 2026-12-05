@@ -11,14 +11,14 @@ import {
 })
 export class CustomerRegistrationService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = '/api/customers';
+  private readonly baseUrl = '/api';
 
   createCustomer(request: CustomerRegistrationRequest): Observable<CustomerRegistrationResponse> {
     return this.http.post<CustomerRegistrationResponse>(this.baseUrl, request);
   }
 
   sendEmailVerification(externalId: string): Observable<void> {
-    return this.http.post<void>(`${this.baseUrl}/${externalId}/email-verification/send`, {});
+    return this.http.post<void>(`${this.baseUrl}/customers/${externalId}/email-verification/send`, {});
   }
 
   checkVerificationStatus(
@@ -30,14 +30,14 @@ export class CustomerRegistrationService {
   }
 
   sendPhoneVerificationCode(externalId: string): Observable<void> {
-    return this.http.post<void>(`/api/phone-verification/${externalId}/send`, {});
+    return this.http.post<void>(`${this.baseUrl}/phone-verification/${externalId}/send`, {});
   }
 
   verifyPhoneCode(externalId: string, code: string): Observable<void> {
-    return this.http.post<void>(`/api/phone-verification/${externalId}/verify`, { code });
+    return this.http.post<void>(`${this.baseUrl}/phone-verification/${externalId}/verify`, { code });
   }
 
   confirmEmail(token: string): Observable<void> {
-    return this.http.post<void>('/api/email-verification/confirm', { token });
+    return this.http.post<void>(`${this.baseUrl}/email-verification/confirm`, { token });
   }
 }
