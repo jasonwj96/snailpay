@@ -31,6 +31,14 @@ snailpay:
     kms-key-arn: ${KYC_KMS_KEY_ARN}
     tin-index-secret: ${KYC_TIN_INDEX_SECRET}
     disclosure-version: "2026-11-02"
+  auth:
+    session-ttl: 7d
+    cookie-name: snailpay_session
+    cookie-secure: ${COOKIE_SECURE:true}
+    max-failed-logins: 5
+    lock-minutes: 15
+  onboarding:
+    abandoned-after-days: 14
 
 springdoc:
   api-docs:

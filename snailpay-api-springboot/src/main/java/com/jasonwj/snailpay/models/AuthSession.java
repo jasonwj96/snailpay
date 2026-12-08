@@ -1,44 +1,44 @@
+
 package com.jasonwj.snailpay.models;
 
-import jakarta.persistence.*;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
+import lombok.Getter;
+import lombok.Setter;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.relational.core.mapping.Column;
+import org.springframework.data.relational.core.mapping.Table;
 
 import java.time.Instant;
 import java.util.UUID;
 
-@Entity
-@Table(name = "auth_sessions")
+@Getter
+@Setter
+@Table("auth_sessions")
 public class AuthSession {
 
     @Id
-    @Column(name = "id", updatable = false, nullable = false)
-    public UUID id;
+    private UUID id;
 
-    @Column(name = "customer_id", nullable = false, updatable = false)
-    public UUID customerId;
+    @Column("customer_id")
+    private UUID customerId;
 
-    @Column(name = "token_hash", nullable = false)
-    public String tokenHash;
+    @Column("token_hash")
+    private String tokenHash;
 
-    @JdbcTypeCode(SqlTypes.JSON)
-    @Column(name = "device_info")
-    public String deviceInfo;
+    @Column("device_info")
+    private String deviceInfo;
 
-    @Column(name = "ip_address")
-    public String ipAddress;
+    @Column("ip_address")
+    private String ipAddress;
 
-    @Column(name = "user_agent")
-    public String userAgent;
+    @Column("user_agent")
+    private String userAgent;
 
-    @CreationTimestamp
-    @Column(name = "created_at", nullable = false, updatable = false)
-    public Instant createdAt;
+    @Column("created_at")
+    private Instant createdAt;
 
-    @Column(name = "expires_at", nullable = false)
-    public Instant expiresAt;
+    @Column("expires_at")
+    private Instant expiresAt;
 
-    @Column(name = "revoked_at")
-    public Instant revokedAt;
+    @Column("revoked_at")
+    private Instant revokedAt;
 }

@@ -8,6 +8,7 @@ import com.jasonwj.snailpay.models.Customer;
 import com.jasonwj.snailpay.repository.AuthCredentialRepository;
 import com.jasonwj.snailpay.repository.CustomerRepository;
 import com.jasonwj.snailpay.util.IdGenerator;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,7 +28,7 @@ public class CustomerService {
     // (e.g. a duplicate email) rolls back both, so there is never a customer
     // without a password.
     @Transactional
-    public Mono<CustomerRegistrationResponse> createCustomer(CustomerRegistrationRequest request) {
+    public Mono<CustomerRegistrationResponse> createCustomer(@Valid CustomerRegistrationRequest request) {
         Customer newCustomer = customerMapper.toEntity(request);
         newCustomer.setExternalId(idGenerator.getPublicCustomerId());
 

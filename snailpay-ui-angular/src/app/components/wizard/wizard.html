@@ -1,4 +1,4 @@
-<ol class="mx-auto mb-8 flex w-full max-w-[760px]" aria-label="Progress">
+<ol class="mx-auto mb-8 flex w-full max-w-190" aria-label="Progress">
   @for (step of steps(); track step.id) {
     @let isDone = $index < currentStepIndex();
     @let isCurrent = $index === currentStepIndex();

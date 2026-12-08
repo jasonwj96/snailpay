@@ -1,41 +1,41 @@
+
 package com.jasonwj.snailpay.models;
 
 import com.jasonwj.snailpay.enums.ConsentType;
-import jakarta.persistence.*;
-import org.hibernate.annotations.CreationTimestamp;
+
+import org.springframework.data.annotation.Id;
+import org.springframework.data.relational.core.mapping.Column;
+import org.springframework.data.relational.core.mapping.Table;
 
 import java.time.Instant;
 import java.util.UUID;
 
-@Entity
-@Table(name = "consent_records")
-public class ConsentRecord  {
+@Table("consent_records")
+public class ConsentRecord {
 
     @Id
-    @Column(name = "id", updatable = false, nullable = false)
+    @Column("id")
     public UUID id;
 
-    @Column(name = "customer_id", nullable = false, updatable = false)
+    @Column("customer_id")
     public UUID customerId;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "consent_type", nullable = false, updatable = false)
+    @Column("consent_type")
     public ConsentType consentType;
 
-    @Column(name = "document_version", nullable = false, updatable = false)
+    @Column("document_version")
     public String documentVersion;
 
-    @Column(name = "accepted_at", nullable = false, updatable = false)
+    @Column("accepted_at")
     public Instant acceptedAt;
 
-    // INET has no native JPA type — stored/read as its text representation.
-    @Column(name = "ip_address", updatable = false)
+    // PostgreSQL INET stored as a String.
+    @Column("ip_address")
     public String ipAddress;
 
-    @Column(name = "user_agent", updatable = false)
+    @Column("user_agent")
     public String userAgent;
 
-    @CreationTimestamp
-    @Column(name = "created_at", nullable = false, updatable = false)
+    @Column("created_at")
     public Instant createdAt;
 }

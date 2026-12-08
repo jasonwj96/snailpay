@@ -14,7 +14,7 @@ export class CustomerRegistrationService {
   private readonly baseUrl = '/api';
 
   createCustomer(request: CustomerRegistrationRequest): Observable<CustomerRegistrationResponse> {
-    return this.http.post<CustomerRegistrationResponse>(this.baseUrl, request);
+    return this.http.post<CustomerRegistrationResponse>(`${this.baseUrl}/customers`, request);
   }
 
   sendEmailVerification(externalId: string): Observable<void> {

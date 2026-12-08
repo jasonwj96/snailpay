@@ -1,4 +1,4 @@
-import { Component, computed, input, signal } from '@angular/core';
+import { Component, computed, input, linkedSignal, numberAttribute, output } from '@angular/core';
 import { NgComponentOutlet } from '@angular/common';
 import { WizardStep } from '../../models/Wizard.models';
 
@@ -9,7 +9,19 @@ import { WizardStep } from '../../models/Wizard.models';
 })
 export class WizardComponent {
   readonly steps = input.required<readonly WizardStep[]>();
-  readonly currentStepIndex = signal(0);
+
+  // Which step to open on. Generic: the parent decides, the wizard only clamps it.
+  readonly initialStepIndex = input(0, { transform: numberAttribute });
+
+  // Emitted when goToNextStep() is called on the last step.
+  readonly completed = output<void>();
+
+  // Starts at initialStepIndex, stays writable, and re-syncs if the parent changes the input.
+  readonly currentStepIndex = linkedSignal(() => {
+    const lastIndex = Math.max(this.steps().length - 1, 0);
+    return Math.min(Math.max(this.initialStepIndex(), 0), lastIndex);
+  });
+
   readonly currentStepName = computed(() => this.steps()[this.currentStepIndex()]?.id ?? '');
   readonly currentStepComponent = computed(() => this.steps()[this.currentStepIndex()]);
 
@@ -18,6 +30,11 @@ export class WizardComponent {
   }
 
   goToNextStep(): void {
-    this.currentStepIndex.update((index) => Math.min(this.steps().length - 1, index + 1));
+    const isLastStep = this.currentStepIndex() >= this.steps().length - 1;
+    if (isLastStep) {
+      this.completed.emit();
+    } else {
+      this.currentStepIndex.update((index) => index + 1);
+    }
   }
 }

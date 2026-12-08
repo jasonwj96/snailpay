@@ -1,33 +1,32 @@
+
 package com.jasonwj.snailpay.models;
 
-import jakarta.persistence.*;
-import org.hibernate.annotations.CreationTimestamp;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.relational.core.mapping.Column;
+import org.springframework.data.relational.core.mapping.Table;
 
 import java.time.Instant;
 import java.util.UUID;
 
-@Entity
-@Table(name = "password_reset_tokens")
+@Table("password_reset_tokens")
 public class PasswordResetToken {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", updatable = false, nullable = false)
+    @Column("id")
     public UUID id;
 
-    @Column(name = "customer_id", nullable = false, updatable = false)
+    @Column("customer_id")
     public UUID customerId;
 
-    @Column(name = "token_hash", nullable = false, updatable = false)
+    @Column("token_hash")
     public String tokenHash;
 
-    @CreationTimestamp
-    @Column(name = "created_at", nullable = false, updatable = false)
+    @Column("created_at")
     public Instant createdAt;
 
-    @Column(name = "expires_at", nullable = false, updatable = false)
+    @Column("expires_at")
     public Instant expiresAt;
 
-    @Column(name = "used_at")
+    @Column("used_at")
     public Instant usedAt;
 }

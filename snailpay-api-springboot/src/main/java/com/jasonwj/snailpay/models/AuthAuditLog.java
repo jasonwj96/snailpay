@@ -1,41 +1,42 @@
+
 package com.jasonwj.snailpay.models;
 
 import com.jasonwj.snailpay.enums.AuditEventType;
-import jakarta.persistence.*;
-import org.hibernate.annotations.CreationTimestamp;
+
+import org.springframework.data.annotation.Id;
+import org.springframework.data.relational.core.mapping.Column;
+import org.springframework.data.relational.core.mapping.Table;
 
 import java.time.Instant;
 import java.util.UUID;
 
-@Entity
-@Table(name = "auth_audit_logs")
-public class AuthAuditLog  {
+@Table("auth_audit_logs")
+public class AuthAuditLog {
 
     @Id
-    @Column(name = "id", updatable = false, nullable = false)
+    @Column("id")
     public UUID id;
 
-    // Nullable — failed attempts against unknown emails have no customer to link.
-    @Column(name = "customer_id", updatable = false)
+    // Nullable: failed attempts against unknown emails
+    // have no customer to link.
+    @Column("customer_id")
     public UUID customerId;
 
-    @Column(name = "email_attempted", updatable = false)
+    @Column("email_attempted")
     public String emailAttempted;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "event_type", nullable = false, updatable = false)
+    @Column("event_type")
     public AuditEventType eventType;
 
-    @Column(name = "ip_address", updatable = false)
+    @Column("ip_address")
     public String ipAddress;
 
-    @Column(name = "user_agent", updatable = false)
+    @Column("user_agent")
     public String userAgent;
 
-    @Column(name = "failure_reason", updatable = false)
+    @Column("failure_reason")
     public String failureReason;
 
-    @CreationTimestamp
-    @Column(name = "created_at", nullable = false, updatable = false)
+    @Column("created_at")
     public Instant createdAt;
 }

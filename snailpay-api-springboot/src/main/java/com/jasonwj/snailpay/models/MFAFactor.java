@@ -1,46 +1,43 @@
+
 package com.jasonwj.snailpay.models;
 
 import com.jasonwj.snailpay.enums.MFAFactorType;
-import jakarta.persistence.*;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
+
+import org.springframework.data.annotation.Id;
+import org.springframework.data.relational.core.mapping.Column;
+import org.springframework.data.relational.core.mapping.Table;
 
 import java.time.Instant;
 import java.util.UUID;
 
-@Entity
-@Table(name = "mfa_factors")
+@Table("mfa_factors")
 public class MFAFactor {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", updatable = false, nullable = false)
+    @Column("id")
     public UUID id;
 
-    @Column(name = "customer_id", nullable = false, updatable = false)
+    @Column("customer_id")
     public UUID customerId;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "type", nullable = false)
+    @Column("type")
     public MFAFactorType type;
 
-    @Column(name = "secret_encrypted", nullable = false)
+    @Column("secret_encrypted")
     public byte[] secretEncrypted;
 
-    @Column(name = "phone_number")
+    @Column("phone_number")
     public String phoneNumber;
 
-    @Column(name = "is_primary", nullable = false)
+    @Column("is_primary")
     public boolean isPrimary = false;
 
-    @Column(name = "verified_at")
+    @Column("verified_at")
     public Instant verifiedAt;
 
-    @CreationTimestamp
-    @Column(name = "created_at", nullable = false, updatable = false)
+    @Column("created_at")
     public Instant createdAt;
 
-    @UpdateTimestamp
-    @Column(name = "updated_at", nullable = false)
+    @Column("updated_at")
     public Instant updatedAt;
 }
