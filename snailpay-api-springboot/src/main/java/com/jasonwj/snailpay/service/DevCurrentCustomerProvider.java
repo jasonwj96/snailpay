@@ -4,6 +4,7 @@ import com.jasonwj.snailpay.models.Customer;
 import com.jasonwj.snailpay.models.CurrentCustomerProvider;
 import com.jasonwj.snailpay.repository.CustomerRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -22,6 +23,7 @@ import java.util.UUID;
 @Component
 @Profile("dev")
 @RequiredArgsConstructor
+@Primary
 public class DevCurrentCustomerProvider implements CurrentCustomerProvider {
 
     private static final String HEADER = "X-Dev-External-Id";

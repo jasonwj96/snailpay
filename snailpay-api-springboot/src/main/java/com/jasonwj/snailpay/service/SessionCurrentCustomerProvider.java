@@ -2,6 +2,7 @@ package com.jasonwj.snailpay.service;
 
 import com.jasonwj.snailpay.enums.CustomerStatus;
 import com.jasonwj.snailpay.models.CurrentCustomerProvider;
+import com.jasonwj.snailpay.models.Customer;
 import com.jasonwj.snailpay.repository.CustomerRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
@@ -32,7 +33,7 @@ public class SessionCurrentCustomerProvider implements CurrentCustomerProvider {
                 // A suspended, locked or closed customer's old sessions stop working at once.
                 .filter(customer -> customer.getStatus() == CustomerStatus.PENDING
                         || customer.getStatus() == CustomerStatus.ACTIVE)
-                .map(customer -> customer.getId())
+                .map(Customer::getId)
                 .switchIfEmpty(Mono.error(new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Not authenticated")));
     }
 }

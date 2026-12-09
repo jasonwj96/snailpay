@@ -4,12 +4,12 @@ import com.jasonwj.snailpay.dto.LoginRequest;
 import com.jasonwj.snailpay.dto.OnboardingStatusResponse;
 import com.jasonwj.snailpay.service.AuthService;
 import com.jasonwj.snailpay.service.SessionService;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.server.reactive.ServerHttpRequest;
-import org.springframework.http.server.reactive.ServerHttpResponse;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -26,21 +26,42 @@ public class AuthController {
     private final SessionService sessionService;
 
     @PostMapping("/login")
-    public Mono<OnboardingStatusResponse> login(@Valid @RequestBody LoginRequest request,
-                                                ServerHttpRequest http,
-                                                ServerHttpResponse response) {
-        HttpHeaders headers = http.getHeaders();
-        return authService.login(request,
-                headers.getFirst("X-Forwarded-For"),
-                headers.getFirst(HttpHeaders.USER_AGENT),
-                response);
+    public Mono<OnboardingStatusResponse> login(
+            @Valid @RequestBody LoginRequest request,
+            HttpServletRequest http,
+            HttpServletResponse response
+    ) {
+        return authService.login(
+                request,
+                http.getHeader("X-Forwarded-For"),
+                http.getHeader(HttpHeaders.USER_AGENT),
+                response
+        );
     }
 
     @PostMapping("/logout")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public Mono<Void> logout(ServerHttpRequest http, ServerHttpResponse response) {
+    public Mono<Void> logout(
+            HttpServletRequest http,
+            HttpServletResponse response
+    ) {
         sessionService.clearCookie(response);
-        return Mono.justOrEmpty(sessionService.extractToken(http.getHeaders()))
+
+        return Mono.justOrEmpty(
+                        sessionService.extractToken(extractHeaders(http))
+                )
                 .flatMap(sessionService::revoke);
+    }
+
+    private HttpHeaders extractHeaders(HttpServletRequest request) {
+        HttpHeaders headers = new HttpHeaders();
+
+        java.util.Collections.list(request.getHeaderNames())
+                .forEach(name -> headers.put(
+                        name,
+                        java.util.Collections.list(request.getHeaders(name))
+                ));
+
+        return headers;
     }
 }

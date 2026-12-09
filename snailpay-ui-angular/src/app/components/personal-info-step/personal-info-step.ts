@@ -28,7 +28,7 @@ export class PersonalInfoStepComponent {
 
   protected readonly model = signal(new PersonalInfoFormModel());
 
-  protected readonly personalInfoForm = form(this.model, schemaPath => {
+  protected readonly personalInfoForm = form(this.model, (schemaPath) => {
     required(schemaPath.email, { message: 'Email is required' });
     email(schemaPath.email, { message: 'Enter a valid email address' });
 
@@ -49,26 +49,28 @@ export class PersonalInfoStepComponent {
   });
 
   // Password rules in one computed, shown after the first submit attempt.
-  protected readonly passwordErrors = computed<{ password?: string; confirmPassword?: string }>(() => {
-    const { password, confirmPassword } = this.model();
-    const errors: { password?: string; confirmPassword?: string } = {};
+  protected readonly passwordErrors = computed<{ password?: string; confirmPassword?: string }>(
+    () => {
+      const { password, confirmPassword } = this.model();
+      const errors: { password?: string; confirmPassword?: string } = {};
 
-    if (password.length === 0) {
-      errors.password = 'Password is required';
-    } else if (password.length < PASSWORD_MIN_LENGTH) {
-      errors.password = `Use at least ${PASSWORD_MIN_LENGTH} characters`;
-    } else if (password.length > PASSWORD_MAX_LENGTH) {
-      errors.password = `Use at most ${PASSWORD_MAX_LENGTH} characters`;
-    }
+      if (password.length === 0) {
+        errors.password = 'Password is required';
+      } else if (password.length < PASSWORD_MIN_LENGTH) {
+        errors.password = `Use at least ${PASSWORD_MIN_LENGTH} characters`;
+      } else if (password.length > PASSWORD_MAX_LENGTH) {
+        errors.password = `Use at most ${PASSWORD_MAX_LENGTH} characters`;
+      }
 
-    if (confirmPassword.length === 0) {
-      errors.confirmPassword = 'Confirm your password';
-    } else if (confirmPassword !== password) {
-      errors.confirmPassword = 'Passwords do not match';
-    }
+      if (confirmPassword.length === 0) {
+        errors.confirmPassword = 'Confirm your password';
+      } else if (confirmPassword !== password) {
+        errors.confirmPassword = 'Passwords do not match';
+      }
 
-    return errors;
-  });
+      return errors;
+    },
+  );
 
   protected onSubmit(event: Event): void {
     event.preventDefault();
@@ -82,7 +84,6 @@ export class PersonalInfoStepComponent {
     this.submitting.set(true);
     this.submitError.set(null);
 
-    // confirmPassword is UI-only and is never sent.
     const { middleName, suffix, confirmPassword, ...rest } = this.model();
     const request: CustomerRegistrationRequest = {
       ...rest,
@@ -91,9 +92,9 @@ export class PersonalInfoStepComponent {
     };
 
     this.registrationService.createCustomer(request).subscribe({
-      next: response => {
+      next: (response) => {
         this.submitting.set(false);
-        this.model.set(new PersonalInfoFormModel()); // wipe the password from memory
+        this.model.set(new PersonalInfoFormModel());
         this.registrationStateService.customer.set(response);
         this.wizard.goToNextStep();
       },
