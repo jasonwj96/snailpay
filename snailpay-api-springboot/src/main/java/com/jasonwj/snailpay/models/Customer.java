@@ -45,6 +45,9 @@ public class Customer {
     @Column("last_name")
     private String lastName;
 
+    @Column("second_last_name")
+    private String secondLastName;
+
     @Column("suffix")
     private String suffix;
 

@@ -17,7 +17,7 @@ public class CustomerRegistrationRequest {
 
     @NotBlank
     @Email
-    @Size(max = 254)
+    @Size(max = 255)
     private String email;
 
     @NotBlank
@@ -28,15 +28,19 @@ public class CustomerRegistrationRequest {
     private String phone;
 
     @NotBlank
-    @Size(min = 2, max = 100)
+    @Size(min = 2, max = 255)
     private String firstName;
 
-    @Size(max = 100)
+    @Size(max = 255)
     private String middleName;
 
     @NotBlank
-    @Size(min = 2, max = 100)
+    @Size(min = 2, max = 255)
     private String lastName;
+
+    @NotBlank
+    @Size(min = 2, max = 255)
+    private String secondLastName;
 
     @Size(max = 20)
     @Pattern(regexp = "^[a-zA-Z. -]*$")

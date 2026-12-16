@@ -1,10 +1,11 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { EMPTY, catchError, switchMap, takeWhile, timer } from 'rxjs';
+import { EMPTY, catchError, switchMap, takeWhile, throwError, timer } from 'rxjs';
 import { CustomerRegistrationService } from '../../services/customer-registration';
 import { WizardComponent } from '../wizard/wizard';
 import { RegistrationStateService } from '../../services/registration-state-service';
+import { AuthService } from '../../services/auth-service';
 
 const RESEND_COOLDOWN_SECONDS = 60;
 const POLL_INTERVAL_MS = 4000;
@@ -18,6 +19,7 @@ export class VerifyEmailStepComponent implements OnInit {
   private readonly registration = inject(RegistrationStateService);
   private readonly registrationService = inject(CustomerRegistrationService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly authService = inject(AuthService);
 
   private readonly externalId = computed(() => this.registration.customer()?.externalId);
   protected readonly email = computed(() => this.registration.customer()?.email ?? '');
@@ -103,26 +105,28 @@ export class VerifyEmailStepComponent implements OnInit {
   // The link is usually opened in another tab or on another device, so this
   // step can't observe it directly. It polls until the backend reports the
   // email as verified, then stops.
-  private pollStatus(): void {
-    const externalId = this.externalId();
-    if (!externalId) {
-      return;
-    }
-
-    timer(0, POLL_INTERVAL_MS)
-      .pipe(
-        switchMap(() =>
-          this.registrationService.checkVerificationStatus(externalId).pipe(catchError(() => EMPTY))
-        ),
-        takeWhile(status => !status.emailVerified, true),
-        takeUntilDestroyed(this.destroyRef)
-      )
-      .subscribe(status => {
+private pollStatus(): void {
+  timer(0, POLL_INTERVAL_MS)
+    .pipe(
+      switchMap(() =>
+        this.authService.getOnboardingStatus().pipe(
+          // Network blips: try again on the next tick. A 401 is a real problem: surface it.
+          catchError((error: HttpErrorResponse) => (error.status === 401 ? throwError(() => error) : EMPTY))
+        )
+      ),
+      takeWhile(status => !status.emailVerified, true),
+      takeUntilDestroyed(this.destroyRef)
+    )
+    .subscribe({
+      next: status => {
         if (status.emailVerified) {
           this.markVerified();
         }
-      });
-  }
+      },
+      error: () =>
+        this.errorMessage.set('Your session has ended. Log in again to continue your registration.'),
+    });
+}
 
   private markVerified(): void {
     this.verified.set(true);

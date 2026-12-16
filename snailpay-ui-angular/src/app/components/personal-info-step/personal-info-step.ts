@@ -45,6 +45,8 @@ export class PersonalInfoStepComponent {
     required(schemaPath.lastName, { message: 'Last name is required' });
     maxLength(schemaPath.lastName, 255);
 
+    maxLength(schemaPath.secondLastName, 255);
+
     required(schemaPath.dateOfBirth, { message: 'Date of birth is required' });
   });
 
@@ -84,10 +86,11 @@ export class PersonalInfoStepComponent {
     this.submitting.set(true);
     this.submitError.set(null);
 
-    const { middleName, suffix, confirmPassword, ...rest } = this.model();
+    const { middleName, secondLastName, suffix, confirmPassword, ...rest } = this.model();
     const request: CustomerRegistrationRequest = {
       ...rest,
       middleName: middleName || undefined,
+      secondLastName: secondLastName || undefined,
       suffix: suffix || undefined,
     };
 

@@ -12,6 +12,7 @@ export interface CustomerRegistrationRequest {
   firstName: string;
   middleName: string | undefined;
   lastName: string;
+  secondLastName: string | undefined;
   suffix: string | undefined;
   dateOfBirth: string;
 }
@@ -31,6 +32,7 @@ export class PersonalInfoFormModel {
   firstName = '';
   middleName = '';
   lastName = '';
+  secondLastName = '';
   suffix = '';
   dateOfBirth = '';
   password = '';

@@ -17,9 +17,16 @@
       <input class="field" type="text" placeholder="Doe" [formField]="personalInfoForm.lastName" />
     </div>
 
-    <div class="flex flex-col items-start gap-1 w-[100px]">
-      <label class="text-[13px] font-medium text-text">Suffix</label>
-      <input class="field" type="text" placeholder="Jr." [formField]="personalInfoForm.suffix" />
+    <div class="flex flex-row gap-4 flex-1 min-w-0">
+      <div class="flex flex-col items-start gap-1 flex-1 min-w-0">
+        <label class="text-[13px] font-medium text-text">Second last name</label>
+        <input class="field" type="text" placeholder="Optional" [formField]="personalInfoForm.secondLastName" />
+      </div>
+
+      <div class="flex flex-col items-start gap-1 w-25 shrink-0">
+        <label class="text-[13px] font-medium text-text">Suffix</label>
+        <input class="field" type="text" placeholder="Jr." [formField]="personalInfoForm.suffix" />
+      </div>
     </div>
   </div>
 
@@ -41,36 +48,29 @@
   <div class="flex flex-row gap-4">
     <div class="flex flex-col items-start gap-1 flex-1">
       <label class="text-[13px] font-medium text-text">Password</label>
-      <input
-        class="field"
-        type="password"
-        autocomplete="new-password"
-        placeholder="At least 12 characters"
+      <input class="field" type="password" autocomplete="new-password" placeholder="At least 12 characters"
         [attr.aria-invalid]="submitAttempted() && passwordErrors().password ? 'true' : null"
         [formField]="personalInfoForm.password" />
       @if (submitAttempted() && passwordErrors().password; as message) {
-        <p class="text-xs text-danger">{{ message }}</p>
+      <p class="text-xs text-danger">{{ message }}</p>
       } @else {
-        <p class="text-xs text-text-muted">Use a long passphrase. Spaces are allowed.</p>
+      <p class="text-xs text-text-muted">Use a long passphrase. Spaces are allowed.</p>
       }
     </div>
 
     <div class="flex flex-col items-start gap-1 flex-1">
       <label class="text-[13px] font-medium text-text">Confirm password</label>
-      <input
-        class="field"
-        type="password"
-        autocomplete="new-password"
+      <input class="field" type="password" autocomplete="new-password"
         [attr.aria-invalid]="submitAttempted() && passwordErrors().confirmPassword ? 'true' : null"
         [formField]="personalInfoForm.confirmPassword" />
       @if (submitAttempted() && passwordErrors().confirmPassword; as message) {
-        <p class="text-xs text-danger">{{ message }}</p>
+      <p class="text-xs text-danger">{{ message }}</p>
       }
     </div>
   </div>
 
   @if (submitError()) {
-    <p class="text-xs text-danger">{{ submitError() }}</p>
+  <p class="text-xs text-danger">{{ submitError() }}</p>
   }
 
   <button class="btn btn-primary btn-lg w-full" type="submit" [disabled]="submitting()">

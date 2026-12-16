@@ -9,6 +9,7 @@ CREATE TABLE customers
     first_name        TEXT        NOT NULL,
     middle_name       TEXT,
     last_name         TEXT        NOT NULL,
+    second_last_name  TEXT        NOT NULL,
     suffix            TEXT        NOT NULL,
     date_of_birth     DATE,
     status            TEXT        NOT NULL DEFAULT 'PENDING'

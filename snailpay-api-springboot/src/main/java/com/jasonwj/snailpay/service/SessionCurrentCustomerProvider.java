@@ -13,11 +13,7 @@ import reactor.core.publisher.Mono;
 
 import java.util.UUID;
 
-/**
- * Real implementation: the customer comes from the session cookie, so one
- * customer can never act on another's data. Replaces DevCurrentCustomerProvider
- * (delete that class and the X-Dev-External-Id interceptor in Angular).
- */
+/** The customer comes from the session cookie, so one customer can never act on another's data. */
 @Component
 @RequiredArgsConstructor
 public class SessionCurrentCustomerProvider implements CurrentCustomerProvider {

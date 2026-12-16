@@ -11,12 +11,15 @@
     </p>
   </div>
 
-  <form class="flex flex-col items-stretch gap-4" (submit)="onSubmit($event)">
+  <form class="flex flex-col items-stretch gap-4" (submit)="onSubmit($event)" novalidate>
     <div class="flex flex-col items-start gap-1">
       <label class="text-[13px] font-medium text-text">Email</label>
-      <input
-        class="field w-full"
-        type="email" placeholder="jasonwj96@snailpay.com" [formField]="loginForm.email" />
+      <input class="field w-full" type="email" autocomplete="email" placeholder="jasonwj96@snailpay.com"
+        [attr.aria-invalid]="submitAttempted() && loginForm.email().invalid() ? 'true' : null"
+        [formField]="loginForm.email" />
+      @if (submitAttempted() && loginForm.email().invalid()) {
+      <p class="text-xs text-danger">Enter a valid email address.</p>
+      }
     </div>
 
     <div class="flex flex-col items-start gap-1">
@@ -26,15 +29,20 @@
           Forgot password?
         </a>
       </div>
-      <input
-        class="field w-full"
-        type="password" placeholder="••••••••" [formField]="loginForm.password" />
+      <input class="field w-full" type="password" autocomplete="current-password" placeholder="••••••••"
+        [attr.aria-invalid]="submitAttempted() && loginForm.password().invalid() ? 'true' : null"
+        [formField]="loginForm.password" />
+      @if (submitAttempted() && loginForm.password().invalid()) {
+      <p class="text-xs text-danger">Enter your password (8 to 128 characters).</p>
+      }
     </div>
 
-    <button
-      class="btn btn-primary btn-lg w-full"
-      type="submit">
-      Log in
+    @if (submitError()) {
+    <p class="text-xs text-danger" role="alert">{{ submitError() }}</p>
+    }
+
+    <button class="btn btn-primary btn-lg w-full" type="submit" [disabled]="submitting()">
+      {{ submitting() ? 'Logging in…' : 'Log in' }}
     </button>
 
     <p class="text-xs text-text-muted text-center">
