@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your order · Snail Shoes</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header><h1>🐌 Snail Shoes <span class="muted">demo store</span></h1></header>
+  <main style="grid-template-columns:1fr;max-width:560px">
+    <div class="card" id="order" aria-live="polite">Checking your order…</div>
+    <p><a href="/">Back to the store</a></p>
+  </main>
+  <script>
+    const money = (c) => (c / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const ref = new URLSearchParams(location.search).get('ref') || '';
+    const box = document.getElementById('order');
+    async function load() {
+      const res = await fetch('/api/orders/' + encodeURIComponent(ref));
+      if (!res.ok) { box.textContent = 'We could not find that order.'; return; }
+      const o = await res.json();
+      if (o.status === 'PAID') { try { localStorage.removeItem('cart'); } catch {} }
+      box.innerHTML = `<h2 style="margin-top:0">Order ${esc(o.ref)}</h2>
+        <p><span class="status ${esc(o.status)}">${esc(o.status.replace('_', ' '))}</span></p>
+        <p>${esc(o.note)}</p>
+        ${o.items.map((i) => `<div class="line"><span>${esc(i.name)} × ${i.quantity}</span><span>${money(i.unitPriceCents * i.quantity)}</span></div>`).join('')}
+        <div class="total"><span>Total</span><span>${money(o.amountCents)}</span></div>`;
+      if (o.status === 'PROCESSING') setTimeout(load, 3000);
+    }
+    load();
+  </script>
+</body>
+</html>

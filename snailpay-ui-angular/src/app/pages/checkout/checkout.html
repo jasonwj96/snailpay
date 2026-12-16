@@ -1,0 +1,230 @@
+<div class="min-h-screen bg-bg-subtle py-8 px-4">
+  <div class="mx-auto max-w-3xl">
+    <header class="mb-6 flex items-center justify-between">
+      <span class="text-xl font-bold text-primary">Snailpay</span>
+      @if (screen(); as s) {
+        <span class="text-sm text-text-muted">Paying <strong>{{ s.checkout.merchantName }}</strong></span>
+      }
+    </header>
+
+    @switch (state()) {
+      @case ('LOADING') {
+        <div class="card p-8 text-center text-text-muted" role="status">Loading your checkout…</div>
+      }
+      @case ('NOT_FOUND') {
+        <div class="card p-8 text-center">
+          <h1 class="mb-2 text-xl font-semibold">We can't find this checkout</h1>
+          <p class="text-text-muted">The link may be wrong. Go back to the store and start the checkout again.</p>
+        </div>
+      }
+      @case ('EXPIRED') {
+        <div class="card p-8 text-center">
+          <h1 class="mb-2 text-xl font-semibold">This checkout has expired</h1>
+          <p class="text-text-muted">For your security, checkout links only work for a short time. Go back to the store and start again.</p>
+        </div>
+      }
+      @case ('WRONG_ACCOUNT') {
+        <div class="card p-8 text-center">
+          <h1 class="mb-2 text-xl font-semibold">This checkout belongs to another account</h1>
+          <p class="text-text-muted">Sign in with the account that started it, or return to the store and start a new checkout.</p>
+        </div>
+      }
+      @case ('ERROR') {
+        <div class="card p-8 text-center">
+          <h1 class="mb-2 text-xl font-semibold">Something went wrong</h1>
+          <p class="mb-4 text-text-muted">We couldn't load your checkout.</p>
+          <button type="button" class="btn btn-primary" (click)="load()">Try again</button>
+        </div>
+      }
+      @case ('READY') {
+        @if (screen(); as s) {
+          @if (result(); as r) {
+            <!-- ================= result ================= -->
+            <section class="card p-8" aria-live="polite">
+              @switch (r.outcome) {
+                @case ('PROCESSING') {
+                  <h1 class="mb-2 text-xl font-semibold">Confirming your payment…</h1>
+                  <p class="text-text-muted">{{ r.message }}</p>
+                  <p class="mt-2 text-sm text-text-muted">Please keep this page open.</p>
+                }
+                @case ('ACCEPTED') {
+                  <h1 class="mb-2 text-xl font-semibold text-success">You're all set</h1>
+                  <p class="mb-4 text-text-muted">{{ r.message }}</p>
+                  @if (r.schedule; as sch) {
+                    <ul class="mb-4 divide-y divide-border rounded border border-border">
+                      @for (i of sch.installments; track i.number) {
+                        <li class="flex items-center justify-between px-4 py-2 text-sm">
+                          <span>Payment {{ i.number }} · {{ i.number === 1 ? 'Paid today' : (i.dueDate | date: 'MMM d, y') }}</span>
+                          <span class="font-medium">{{ dollars(i.amountCents) | currency }}</span>
+                        </li>
+                      }
+                    </ul>
+                  }
+                  <p class="mb-4 text-sm text-text-muted">Taking you back to {{ s.checkout.merchantName }}…</p>
+                  <button type="button" class="btn btn-primary btn-lg" (click)="returnToStore()">Return to store now</button>
+                }
+                @case ('PENDING_REVIEW') {
+                  <h1 class="mb-2 text-xl font-semibold">We're reviewing your request</h1>
+                  <p class="mb-4 text-text-muted">{{ r.message }}</p>
+                  <button type="button" class="btn btn-primary" (click)="returnToStore()">Return to store</button>
+                }
+                @case ('DECLINED') {
+                  <h1 class="mb-2 text-xl font-semibold">We can't offer Pay in 4 for this order</h1>
+                  <p class="mb-2 text-text-muted">{{ r.message }}</p>
+                  @if (r.reasons.length) {
+                    <ul class="mb-4 list-disc pl-5 text-sm text-text">
+                      @for (reason of r.reasons; track reason) {
+                        <li>{{ reason }}</li>
+                      }
+                    </ul>
+                  }
+                  <p class="mb-4 text-sm text-text-muted">You can still pay another way at the store.</p>
+                  <button type="button" class="btn btn-primary" (click)="returnToStore()">Return to store</button>
+                }
+                @case ('FAILED_PAYMENT') {
+                  <h1 class="mb-2 text-xl font-semibold">Your payment didn't go through</h1>
+                  <p class="mb-4 text-text-muted">{{ r.message }}</p>
+                  <button type="button" class="btn btn-primary" (click)="tryAgain()">Choose another card</button>
+                }
+              }
+              @if (serverError(); as err) {
+                <p class="mt-4 text-sm text-danger" role="alert">{{ err }}</p>
+              }
+            </section>
+          } @else {
+            <!-- ================= checkout form ================= -->
+            <div class="grid gap-6 md:grid-cols-5">
+              <div class="space-y-6 md:col-span-3">
+                <section class="card p-6">
+                  <h1 class="mb-1 text-xl font-semibold">Pay in 4 with Snailpay</h1>
+                  <p class="text-sm text-text-muted">
+                    Four equal payments, every two weeks. No interest. No fees when you pay on time.
+                  </p>
+                </section>
+
+                @if (!canPay()) {
+                  <section class="card p-6" role="alert">
+                    <h2 class="mb-2 text-base font-semibold">We can't start this plan yet</h2>
+                    <ul class="mb-4 list-disc pl-5 text-sm text-text">
+                      @for (b of blockers(); track b.code) {
+                        <li>{{ b.message }}</li>
+                      }
+                    </ul>
+                    @if (needsOnboarding()) {
+                      <button type="button" class="btn btn-primary" (click)="fixBlocker()">Finish setting up my account</button>
+                    } @else {
+                      <button type="button" class="btn btn-neutral" (click)="returnToStore()">Back to store</button>
+                    }
+                  </section>
+                } @else {
+                  <section class="card p-6">
+                    <h2 class="mb-3 text-base font-semibold">Your payments</h2>
+                    <ol class="divide-y divide-border rounded border border-border">
+                      @for (i of schedule()?.installments ?? []; track i.number) {
+                        <li class="flex items-center justify-between px-4 py-3 text-sm">
+                          <span>
+                            <span class="font-medium">Payment {{ i.number }}</span>
+                            <span class="ml-2 text-text-muted">{{ i.number === 1 ? 'Due today' : (i.dueDate | date: 'MMM d, y') }}</span>
+                          </span>
+                          <span class="font-medium">{{ dollars(i.amountCents) | currency }}</span>
+                        </li>
+                      }
+                    </ol>
+                  </section>
+
+                  <form class="space-y-6" (submit)="$event.preventDefault(); pay()" novalidate>
+                    <section class="card p-6">
+                      <h2 class="mb-3 text-base font-semibold">Pay with</h2>
+                      <div class="space-y-2" role="radiogroup" aria-label="Card">
+                        @for (m of s.paymentMethods; track m.id) {
+                          <label class="flex cursor-pointer items-center gap-3 rounded border border-border px-4 py-3 text-sm">
+                            <input type="radio" [value]="m.id" [formField]="checkoutForm.paymentMethodId" />
+                            <span class="font-medium">{{ m.brand }} •••• {{ m.last4 }}</span>
+                            <span class="text-text-muted">exp {{ m.expMonth }}/{{ m.expYear }}</span>
+                          </label>
+                        }
+                      </div>
+                      @if (submitted() && errors().paymentMethodId) {
+                        <p class="mt-2 text-sm text-danger" role="alert">{{ errors().paymentMethodId }}</p>
+                      }
+                    </section>
+
+                    <section class="card space-y-3 p-6">
+                      <label class="flex items-start gap-3 text-sm">
+                        <input type="checkbox" class="mt-1" [formField]="checkoutForm.acceptPlanTerms" />
+                        <span>
+                          I agree to the
+                          <!-- PLACEHOLDER link: point this at the real plan terms ({{ s.terms.planTermsVersion }}) after counsel review. -->
+                          <a class="btn-link" href="#" (click)="$event.preventDefault()">Pay in 4 plan terms</a>
+                          with {{ s.terms.lenderName }}.
+                        </span>
+                      </label>
+                      @if (submitted() && errors().acceptPlanTerms) {
+                        <p class="text-sm text-danger" role="alert">{{ errors().acceptPlanTerms }}</p>
+                      }
+                      <label class="flex items-start gap-3 text-sm">
+                        <input type="checkbox" class="mt-1" [formField]="checkoutForm.authorizeRecurringPayments" />
+                        <span>
+                          I authorize Snailpay to charge the card above for payments 2, 3 and 4 on the dates shown,
+                          and I can cancel this authorization before a payment date.
+                        </span>
+                      </label>
+                      @if (submitted() && errors().authorizeRecurringPayments) {
+                        <p class="text-sm text-danger" role="alert">{{ errors().authorizeRecurringPayments }}</p>
+                      }
+                    </section>
+
+                    @if (serverError(); as err) {
+                      <p class="text-sm text-danger" role="alert">{{ err }}</p>
+                    }
+
+                    <button type="submit" class="btn btn-primary btn-lg w-full" [disabled]="submitting()">
+                      @if (submitting()) {
+                        Processing…
+                      } @else {
+                        Pay {{ dollars(schedule()?.installments?.[0]?.amountCents ?? 0) | currency }} today
+                      }
+                    </button>
+                  </form>
+                }
+              </div>
+
+              <!-- ================= order summary ================= -->
+              <aside class="md:col-span-2">
+                <section class="card p-6">
+                  <h2 class="mb-3 text-base font-semibold">Order summary</h2>
+                  <ul class="mb-3 space-y-1 text-sm">
+                    @for (item of s.checkout.items; track $index) {
+                      <li class="flex justify-between gap-2">
+                        <span>{{ item.name }} × {{ item.quantity }}</span>
+                        <span>{{ dollars(item.unitPriceCents * item.quantity) | currency }}</span>
+                      </li>
+                    }
+                  </ul>
+                  <div class="flex justify-between border-t border-border pt-3 text-sm font-semibold">
+                    <span>Total</span>
+                    <span>{{ dollars(s.checkout.amountCents) | currency }}</span>
+                  </div>
+                </section>
+                <button type="button" class="btn-link mt-4 text-sm" (click)="returnToStore()">Cancel and return to store</button>
+              </aside>
+            </div>
+
+            @if (devMode) {
+              <section class="card mt-6 border-dashed p-4 text-sm">
+                <p class="mb-2 font-semibold">Dev tools <span class="lozenge lozenge-warning">dev only</span></p>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" class="btn btn-neutral" (click)="devApprove()">Approve me</button>
+                  <button type="button" class="btn btn-neutral" (click)="devAddCards()">Add test cards</button>
+                </div>
+                @if (devMessage(); as dm) {
+                  <p class="mt-2 text-text-muted">{{ dm }}</p>
+                }
+              </section>
+            }
+          }
+        }
+      }
+    }
+  </div>
+</div>

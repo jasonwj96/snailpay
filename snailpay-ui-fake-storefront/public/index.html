@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Snail Shoes (demo store)</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header><h1>🐌 Snail Shoes <span class="muted">demo store</span></h1></header>
+  <main>
+    <section><div class="grid" id="products"></div></section>
+    <aside>
+      <div class="card">
+        <h2 style="margin-top:0">Your cart</h2>
+        <div id="cart"></div>
+        <p class="error" id="error" role="alert" hidden></p>
+        <button class="snailpay" id="pay" disabled>Checkout with Snailpay</button>
+        <p class="muted" id="hint"></p>
+      </div>
+    </aside>
+  </main>
+  <script src="/store.js"></script>
+</body>
+</html>

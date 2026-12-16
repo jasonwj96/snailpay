@@ -1,0 +1,25 @@
+:root { --ink:#172b4d; --muted:#626f86; --line:#dcdfe4; --bg:#f7f8f9; --blue:#0c66e4; --blue-d:#0055cc; --green:#1f845a; }
+* { box-sizing: border-box; }
+body { margin:0; font:14px/1.5 Inter,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+header { background:#fff; border-bottom:1px solid var(--line); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; }
+header h1 { margin:0; font-size:18px; }
+main { max-width:1000px; margin:24px auto; padding:0 16px; display:grid; grid-template-columns:1fr 320px; gap:24px; }
+@media (max-width:800px){ main{ grid-template-columns:1fr; } }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px; box-shadow:0 1px 1px rgb(9 30 66/.25); }
+.product .pic { font-size:56px; text-align:center; padding:12px 0; }
+.product h3 { margin:4px 0; font-size:15px; }
+.price { font-weight:700; font-size:16px; }
+.muted { color:var(--muted); font-size:12px; }
+.snail { color:var(--green); font-size:12px; margin:2px 0 10px; }
+button { font:inherit; font-weight:600; border:0; border-radius:3px; height:34px; padding:0 14px; cursor:pointer; background:#091e420f; color:var(--ink); }
+button:hover { background:#091e4224; }
+button.primary { background:var(--blue); color:#fff; }
+button.primary:hover { background:var(--blue-d); }
+button.snailpay { background:#172b4d; color:#fff; width:100%; height:40px; }
+button:disabled { opacity:.5; cursor:not-allowed; }
+.line { display:flex; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--line); }
+.total { display:flex; justify-content:space-between; font-weight:700; padding:12px 0; }
+.error { color:#c9372c; margin:8px 0; }
+.status { display:inline-block; padding:2px 8px; border-radius:3px; font-weight:700; font-size:12px; text-transform:uppercase; }
+.PAID { background:#baf3db; color:#216e4e; } .ON_HOLD,.PROCESSING,.AWAITING_PAYMENT { background:#f8e6a0; color:#7f5f01; } .NOT_PAID { background:#ffd5d2; color:#ae2e24; }
